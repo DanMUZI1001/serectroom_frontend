@@ -242,4 +242,14 @@
 .chat-font-menu-actions .chat-font-reset { font-size: 12px; }
 .chat-font-menu-actions button:hover:not(:disabled) { border-color: #98535c; background: #4a3339; }
 .chat-font-menu-actions button:disabled { opacity: .4; cursor: default; }
-@media (max-width: 700px) { .chat-font-control { right: 16px; bottom: 86px; } }
+@media (max-width: 700px) {
+  .chat-font-control { display: none; }
+  .chat-shell .messages { padding-bottom: 10px; }
+  .room-header-motion:not(.is-collapsed) { position: relative; z-index: 4; }
+  .room-header-motion:not(.is-collapsed) .room-top-track .room-header-inner { overflow: visible; }
+  .room-extra-menu>div { width: 202px; padding: 6px; }
+  .room-font-options { padding: 8px 6px 12px; border-bottom: 1px solid #534343; }
+  .room-font-options .chat-font-menu-heading { margin-bottom: 8px; }
+  .room-extra-menu .chat-font-menu-actions button { min-height: 34px; padding: 0; border: 1px solid #534343; background: #373437; text-align: center; font-size: 17px; }
+  .room-extra-menu .chat-font-menu-actions .chat-font-reset { font-size: 12px; }
+}
