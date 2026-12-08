@@ -229,8 +229,7 @@
 
 .chat-shell .room-view { position: relative; }
 .chat-shell .bubble, .chat-shell .poll-result-message>div { font-size: var(--chat-message-font-size, 13px); }
-.chat-shell .messages { padding-bottom: 52px; }
-.chat-font-control { position: absolute; right: 8px; bottom: 84px; z-index: 3; }
+.chat-font-control { position: fixed; right: 24px; bottom: 24px; z-index: 5; }
 .chat-font-trigger { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid #98535c; border-radius: 6px; color: #ffdadb; background: #6d2931; box-shadow: 0 4px 14px #0f0d10a6; cursor: pointer; font-size: 17px; font-weight: 700; }
 .chat-font-trigger:hover, .chat-font-trigger[aria-expanded="true"] { background: #853740; }
 .chat-font-trigger:focus-visible, .chat-font-menu button:focus-visible { outline: 2px solid #e3c18f; outline-offset: 2px; }
@@ -244,7 +243,6 @@
 .chat-font-menu-actions button:disabled { opacity: .4; cursor: default; }
 @media (max-width: 700px) {
   .chat-font-control { display: none; }
-  .chat-shell .messages { padding-bottom: 10px; }
   .room-header-motion:not(.is-collapsed) { position: relative; z-index: 4; }
   .room-header-motion:not(.is-collapsed) .room-top-track .room-header-inner { overflow: visible; }
   .room-extra-menu>div { width: 202px; padding: 6px; }
