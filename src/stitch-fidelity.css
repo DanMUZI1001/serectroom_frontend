@@ -4,6 +4,8 @@
 .avatar .avatar-symbol { font-size: 19px; }
 .avatar-large .avatar-symbol { font-size: 42px; }
 .member-photo-button.expanded .avatar-symbol { font-size: 84px; }
+.chat-shell .modal .avatar { border: 0; border-radius: 8px; color: #591a23; background: #ffb2b7; }
+.chat-shell .modal .avatar-large, .chat-shell .modal .member-photo-button .avatar { border-radius: 12px; }
 .chat-shell { font-family: 'Noto Sans', 'Noto Sans KR', sans-serif; color: #e7e1e5; background: #151316; }
 .chat-shell .topbar { height: 56px; padding: 0 24px; background: #151316; border-bottom: 1px solid #534343; }
 .top-left { display: flex; align-items: center; gap: 32px; min-width: 0; }
