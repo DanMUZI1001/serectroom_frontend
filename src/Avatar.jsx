@@ -6,6 +6,6 @@ export default function Avatar({ id, nickname, avatarUpdatedAt, className = '' }
   return <span className={`avatar ${className}`.trim()} aria-hidden="true">
     {id && avatarUpdatedAt && !imageFailed
       ? <img src={`/api/avatars/${id}?v=${avatarUpdatedAt}`} alt="" onError={() => setImageFailed(true)} />
-      : (nickname?.slice(0, 1) || '?')}
+      : <span className="material-symbols-outlined avatar-symbol">person</span>}
   </span>;
 }

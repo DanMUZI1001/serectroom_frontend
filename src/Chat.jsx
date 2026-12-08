@@ -92,11 +92,22 @@ function Conversation({ rooms, roomId, roomState, user, onJoin, onLeave, onDelet
   </div></section>;
 }
 
-function PeoplePanel({ people, user, roomOwnerId, onContextMenu }) {
-  return <aside className="people-panel"><div className="people-title"><h2>참여자 명단 · {people.length}</h2><span>● 온라인 {people.length}</span></div><div className="people-list">{people.map(person => <button key={person.id} className="person" onClick={event => onContextMenu(event, person)} onContextMenu={event => onContextMenu(event, person)}><Avatar id={person.id} nickname={person.nickname} avatarUpdatedAt={person.avatarUpdatedAt} /><span className="person-copy"><strong>{person.nickname}{person.id === roomOwnerId && <em>방장</em>}{person.id === user.id && person.id !== roomOwnerId && ' · 나'}</strong><small>{person.level == null ? '레벨 비공개' : `Lv.${person.level}`}</small></span>{person.id !== user.id && <span className="person-more" aria-hidden="true">⋮</span>}</button>)}</div></aside>;
+function PeoplePanel({ people, user, roomOwnerId, onContextMenu, onProfile }) {
+  function openMenu(event, person) {
+    event.stopPropagation();
+    if (person.id === user.id) onProfile();
+    else onContextMenu(event, person);
+  }
+  return <aside className="people-panel">
+    <div className="people-title"><h2>참여자 명단 · {people.length}</h2><span>● 온라인 {people.length}</span></div>
+    <div className="people-list">{people.map(person => <div key={person.id} className="person" onContextMenu={event => person.id !== user.id && onContextMenu(event, person)}>
+      <button type="button" className="person-main" onClick={event => openMenu(event, person)}><Avatar id={person.id} nickname={person.nickname} avatarUpdatedAt={person.avatarUpdatedAt} /><span className="person-copy"><strong>{person.nickname}{person.id === roomOwnerId && <em>방장</em>}{person.id === user.id && person.id !== roomOwnerId && ' · 나'}</strong><small>{person.level == null ? '레벨 비공개' : `Lv.${person.level}`}</small></span></button>
+      <button type="button" className="person-more" aria-label={`${person.nickname} 메뉴 열기`} aria-haspopup="menu" onClick={event => openMenu(event, person)}>⋮</button>
+    </div>)}</div>
+  </aside>;
 }
 
 export default function Chat(props) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  return <main className={`app ${sidebarCollapsed ? 'app-sidebar-collapsed' : ''}`}><Sidebar {...props} collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(value => !value)} /><Conversation {...props} /><PeoplePanel people={props.roomState?.people || []} roomOwnerId={props.roomState?.room?.ownerId} user={props.user} onContextMenu={props.onContextMenu} /></main>;
+  return <main className={`app ${sidebarCollapsed ? 'app-sidebar-collapsed' : ''}`}><Sidebar {...props} collapsed={sidebarCollapsed} onToggleCollapse={() => setSidebarCollapsed(value => !value)} /><Conversation {...props} /><PeoplePanel people={props.roomState?.people || []} roomOwnerId={props.roomState?.room?.ownerId} user={props.user} onContextMenu={props.onContextMenu} onProfile={props.onProfile} /></main>;
 }

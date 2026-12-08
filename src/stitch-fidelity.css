@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 
 .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; line-height: 1; letter-spacing: normal; text-transform: none; display: inline-block; white-space: nowrap; word-wrap: normal; direction: ltr; -webkit-font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
+.avatar .avatar-symbol { font-size: 19px; }
+.avatar-large .avatar-symbol { font-size: 42px; }
+.member-photo-button.expanded .avatar-symbol { font-size: 84px; }
 .chat-shell { font-family: 'Noto Sans', 'Noto Sans KR', sans-serif; color: #e7e1e5; background: #151316; }
 .chat-shell .topbar { height: 56px; padding: 0 24px; background: #151316; border-bottom: 1px solid #534343; }
 .top-left { display: flex; align-items: center; gap: 32px; min-width: 0; }
@@ -126,11 +129,16 @@
 .chat-shell .people-list { flex: none; overflow: visible; padding: 0; }
 .chat-shell .person { min-height: 49px; margin: 0 0 4px; padding: 7px 8px; border: 0; border-radius: 4px; background: #2c292c; }
 .chat-shell .person:hover { background: #373437; }
-.chat-shell .person .avatar { width: 32px; height: 32px; border: 0; border-radius: 50%; color: #e7e1e5; background: #373437; }
+.chat-shell .person .avatar { width: 32px; height: 32px; border: 0; border-radius: 8px; color: #e7e1e5; background: #373437; }
+.chat-shell .person-main { display: flex; flex: 1; align-items: center; gap: 9px; min-width: 0; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
+.chat-shell .person-main>span:last-child { font-size: 13px; }
 .chat-shell .person-copy strong { display: flex; align-items: center; gap: 4px; color: #e7e1e5; font-size: 13px; }
 .chat-shell .person-copy em { padding: 2px 4px; border-radius: 2px; color: #ee9198; background: #6d2931; font-size: 10px; font-style: normal; }
 .chat-shell .person-copy small { color: #d1b07f; font-size: 10px; }
-.chat-shell .person-more { color: #d9c1c1; }
+.chat-shell .person-more { display: grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 4px; color: #d9c1c1; background: transparent; font-size: 22px; line-height: 1; }
+.chat-shell .person-more:hover, .chat-shell .person-more:focus-visible { color: #ffb2b7; background: #3b383c; }
+.chat-shell .people-modal-row { display: flex; align-items: center; }
+.chat-shell .people-modal-row .person-main { min-height: 38px; }
 .chat-shell .people-hint { display: none; }
 
 @media (max-width: 1150px) {

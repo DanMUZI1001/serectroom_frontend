@@ -133,9 +133,9 @@ function Admin({ notify, onAdmin }) {
   return <><h2>관리자 화면</h2><p>신고 횟수는 서로 다른 신고자의 수입니다.</p>{loading ? <p>목록을 불러오는 중...</p> : <div>{users.map(target => <div className="row" key={target.id}><span><strong>{target.nickname} ({target.email})</strong><br /><small>신고 {target.reports}회 · {target.banned ? '영구 금지' : '활성'}</small></span>{target.role !== 'admin' && <span><button className="secondary" disabled={!!target.banned} onClick={() => action(target.id, 'ban')}>영구 금지</button> <button className="secondary danger" onClick={() => action(target.id, 'delete')}>삭제</button></span>}</div>)}</div>}</>;
 }
 
-function People({ people, user, onReport, onBlock }) {
+function People({ people, user, onReport, onBlock, onContextMenu, onProfile }) {
   const [selected, setSelected] = useState(null);
-  return <><h2>참여자</h2><p>이 방에 있는 사람을 신고하거나 차단할 수 있습니다.</p><div>{people.map(person => <button key={person.id} className="person" onClick={() => person.id !== user.id && setSelected(person)}><Avatar id={person.id} nickname={person.nickname} avatarUpdatedAt={person.avatarUpdatedAt} /><span>{person.nickname} <small>{person.level == null ? '레벨 비공개' : `Lv.${person.level}`}</small>{person.id === user.id ? ' · 나' : ''}</span></button>)}</div>{selected && <div className="person-actions"><p>{selected.nickname} 님</p><button className="secondary" onClick={() => onReport(selected.id)}>신고하기</button> <button className="secondary" onClick={() => onBlock(selected.id)}>차단하기</button></div>}</>;
+  return <><h2>참여자</h2><p>이 방에 있는 사람을 눌러 메뉴를 열 수 있습니다.</p><div>{people.map(person => <div key={person.id} className="person people-modal-row" onContextMenu={event => person.id !== user.id && onContextMenu(event, person)}><button type="button" className="person-main" onClick={() => person.id === user.id ? onProfile() : setSelected(person)}><Avatar id={person.id} nickname={person.nickname} avatarUpdatedAt={person.avatarUpdatedAt} /><span>{person.nickname} <small>{person.level == null ? '레벨 비공개' : `Lv.${person.level}`}</small>{person.id === user.id ? ' · 나' : ''}</span></button><button type="button" className="person-more" aria-label={`${person.nickname} 메뉴 열기`} aria-haspopup="menu" onClick={event => { event.stopPropagation(); if (person.id === user.id) onProfile(); else onContextMenu(event, person); }}>⋮</button></div>)}</div>{selected && <div className="person-actions"><p>{selected.nickname} 님</p><button className="secondary" onClick={() => onReport(selected.id)}>신고하기</button> <button className="secondary" onClick={() => onBlock(selected.id)}>차단하기</button></div>}</>;
 }
 
 function Directory({ user, notify, onContextMenu }) {
@@ -196,7 +196,7 @@ function Content({ type, ...props }) {
   if (type === 'vote') return <PollVote poll={props.poll} user={props.user} onVote={props.onVote} onCancelVote={props.onCancelVote} onClosePoll={props.onClosePoll} onDeletePoll={props.onDeletePoll} />;
   if (type === 'profile') return <Profile user={props.user} notify={props.notify} onRename={props.profileActions} onLevelDisplay={props.onLevelDisplay} onAvatarUpload={props.onAvatarUpload} onAvatarDelete={props.onAvatarDelete} onClose={props.onClose} />;
   if (type === 'admin') return <Admin notify={props.notify} onAdmin={props.onAdminAction} />;
-  if (type === 'people') return <People people={props.people} user={props.user} onReport={props.onReport} onBlock={props.onBlock} />;
+  if (type === 'people') return <People people={props.people} user={props.user} onReport={props.onReport} onBlock={props.onBlock} onContextMenu={props.onPeopleContextMenu} onProfile={() => props.setModal('profile')} />;
   if (type === 'directory') return <Directory user={props.user} notify={props.notify} onContextMenu={props.onDirectoryContextMenu} />;
   if (type === 'member-profile') return <MemberProfile id={props.profileId} />;
   if (type === 'account') return <Account user={props.user} onProfile={() => props.setModal('profile')} onAdmin={() => props.setModal('admin')} onLogout={props.onLogout} onOpenDelete={() => props.setModal('delete-account')} />;
