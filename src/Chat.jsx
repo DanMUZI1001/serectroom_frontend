@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import Avatar from './Avatar.jsx';
 
 const capacityText = (members, maxMembers) => maxMembers ? `${members}/${maxMembers}명` : `${members}명 · 제한 없음`;
+const CHAT_FONT_SIZE_KEY = 'secret-room-chat-font-size';
+const DEFAULT_CHAT_FONT_SIZE = 13;
 
 function LevelCard({ user, onOpen }) {
   const previous = 50 * (user.level - 1);
@@ -46,9 +48,26 @@ function Polls({ polls, onOpenPoll }) {
 function Conversation({ rooms, roomId, roomState, user, onJoin, onLeave, onDeleteRoom, onNewPoll, onViewCode, onPeople, onMessage, onOpenPoll, onContextMenu }) {
   const [draft, setDraft] = useState('');
   const [headerCollapsed, setHeaderCollapsed] = useState(false);
+  const [fontSize, setFontSize] = useState(() => {
+    try {
+      const saved = Number(window.localStorage.getItem(CHAT_FONT_SIZE_KEY));
+      return Number.isInteger(saved) && saved >= 12 && saved <= 20 ? saved : DEFAULT_CHAT_FONT_SIZE;
+    } catch { return DEFAULT_CHAT_FONT_SIZE; }
+  });
+  const [fontMenuOpen, setFontMenuOpen] = useState(false);
   const messagesRef = useRef(null);
+  const fontControlRef = useRef(null);
   useEffect(() => { setDraft(''); }, [roomId]);
   useEffect(() => { if (messagesRef.current) messagesRef.current.scrollTop = messagesRef.current.scrollHeight; }, [roomId, roomState?.messages?.length]);
+  useEffect(() => { try { window.localStorage.setItem(CHAT_FONT_SIZE_KEY, String(fontSize)); } catch { /* Storage can be unavailable. */ } }, [fontSize]);
+  useEffect(() => {
+    if (!fontMenuOpen) return;
+    const closeOutside = event => { if (!fontControlRef.current?.contains(event.target)) setFontMenuOpen(false); };
+    const closeEscape = event => { if (event.key === 'Escape') setFontMenuOpen(false); };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeEscape);
+    return () => { document.removeEventListener('pointerdown', closeOutside); document.removeEventListener('keydown', closeEscape); };
+  }, [fontMenuOpen]);
 
   async function submit(event) {
     event.preventDefault();
@@ -77,7 +96,7 @@ function Conversation({ rooms, roomId, roomState, user, onJoin, onLeave, onDelet
       </div>
     </div></section>;
   }
-  return <section className="conversation"><div className="room-view">
+  return <section className="conversation"><div className="room-view" style={{ '--chat-message-font-size': `${fontSize}px` }}>
     <div className={`room-header-motion ${headerCollapsed ? 'is-collapsed' : ''}`}>
       <div className="room-top-track"><div className="room-header-inner" inert={headerCollapsed} aria-hidden={headerCollapsed}>
         <div className="room-top"><div className="room-head"><span className="room-seal material-symbols-outlined" aria-hidden="true">{roomState?.room.isPrivate ? 'lock' : 'forum'}</span><div className="room-heading"><div className="room-title-line"><h2>{roomState?.room.title || '방을 여는 중...'}</h2>{roomState && <span className="room-capacity">{capacityText(roomState.people.length, roomState.room.maxMembers)}</span>}{Boolean(roomState?.room.isPrivate) && (roomState.room.ownerId === user.id ? <button className="room-private-badge" type="button" onClick={onViewCode}>⌑ 비공개 코드</button> : <span className="room-private-badge">비공개 방</span>)}</div><p>{roomState?.room.description || '닉네임으로 편하게 대화해 보세요.'}{Boolean(roomState?.room.isPrivate) && ' · 비공개 대화방'}</p></div><div className="room-actions"><button className="secondary" onClick={onNewPoll}><span className="material-symbols-outlined" aria-hidden="true">how_to_vote</span>익명 투표</button><button id="show-people" className="secondary" onClick={onPeople}><span className="material-symbols-outlined" aria-hidden="true">group</span>참여자</button>{Boolean(roomState?.room.isPrivate) && roomState.room.ownerId === user.id && <button className="secondary room-code-action" onClick={onViewCode}><span className="material-symbols-outlined" aria-hidden="true">key</span>코드 보기</button>}<button className="secondary room-leave" onClick={onLeave}><span className="material-symbols-outlined" aria-hidden="true">logout</span>나가기</button>{roomState?.room.ownerId === user.id && <button className="secondary room-delete-button" onClick={onDeleteRoom}><span className="material-symbols-outlined" aria-hidden="true">delete</span>방 삭제</button>}<button className="room-collapse-button" type="button" aria-expanded="true" onClick={() => setHeaderCollapsed(true)} aria-label="방 정보 접기">⌃</button></div><details className="room-extra-menu"><summary aria-label="방 추가 메뉴">⋮</summary><div>{roomState?.room.ownerId === user.id && <button type="button" onClick={onDeleteRoom}>방 삭제</button>}<button type="button" onClick={() => setHeaderCollapsed(true)}>방 정보 접기</button></div></details></div></div>
@@ -88,6 +107,13 @@ function Conversation({ rooms, roomId, roomState, user, onJoin, onLeave, onDelet
     </div>
     <Polls polls={roomState?.polls || []} onOpenPoll={onOpenPoll} />
     <div className="messages" ref={messagesRef}>{roomState?.messages?.length ? roomState.messages.map(renderMessage) : <p className="messages-empty">첫 메시지를 보내 보세요.</p>}</div>
+    <div className="chat-font-control" ref={fontControlRef}>
+      {fontMenuOpen && <div className="chat-font-menu" id="chat-font-menu" role="group" aria-label="대화 글자 크기">
+        <div className="chat-font-menu-heading"><span>대화 글자 크기</span><strong>{fontSize}px</strong></div>
+        <div className="chat-font-menu-actions"><button type="button" aria-label="글자 작게" disabled={fontSize <= 12} onClick={() => setFontSize(size => Math.max(12, size - 1))}>−</button><button type="button" className="chat-font-reset" disabled={fontSize === DEFAULT_CHAT_FONT_SIZE} onClick={() => setFontSize(DEFAULT_CHAT_FONT_SIZE)}>기본</button><button type="button" aria-label="글자 크게" disabled={fontSize >= 20} onClick={() => setFontSize(size => Math.min(20, size + 1))}>＋</button></div>
+      </div>}
+      <button className="chat-font-trigger" type="button" aria-label="글자 크기 조절" aria-expanded={fontMenuOpen} aria-controls="chat-font-menu" onClick={() => setFontMenuOpen(open => !open)}><span aria-hidden="true">가</span></button>
+    </div>
     <form className="message-form" onSubmit={submit}><input maxLength="1000" autoComplete="off" placeholder="메시지를 입력하세요..." aria-label="메시지" value={draft} onChange={e => setDraft(e.target.value)} /><span className="composer-hint">Enter로 전송</span><button className="primary" disabled={!roomState}>전송</button></form>
   </div></section>;
 }

@@ -226,3 +226,20 @@
   .chat-shell .room-head h2 { font-size: 19px; }
   .poll-deadline { display: none; }
 }
+
+.chat-shell .room-view { position: relative; }
+.chat-shell .bubble, .chat-shell .poll-result-message>div { font-size: var(--chat-message-font-size, 13px); }
+.chat-shell .messages { padding-bottom: 52px; }
+.chat-font-control { position: absolute; right: 8px; bottom: 84px; z-index: 3; }
+.chat-font-trigger { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid #98535c; border-radius: 6px; color: #ffdadb; background: #6d2931; box-shadow: 0 4px 14px #0f0d10a6; cursor: pointer; font-size: 17px; font-weight: 700; }
+.chat-font-trigger:hover, .chat-font-trigger[aria-expanded="true"] { background: #853740; }
+.chat-font-trigger:focus-visible, .chat-font-menu button:focus-visible { outline: 2px solid #e3c18f; outline-offset: 2px; }
+.chat-font-menu { position: absolute; right: 0; bottom: calc(100% + 8px); width: 190px; padding: 12px; border: 1px solid #695257; border-radius: 6px; color: #e7e1e5; background: #252126; box-shadow: 0 10px 30px #0f0d10b8; }
+.chat-font-menu-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+.chat-font-menu-heading strong { color: #e3c18f; font-size: 12px; }
+.chat-font-menu-actions { display: grid; grid-template-columns: 38px 1fr 38px; gap: 6px; }
+.chat-font-menu-actions button { min-height: 34px; padding: 0; border: 1px solid #534343; border-radius: 4px; color: #e7e1e5; background: #373437; cursor: pointer; font-size: 17px; }
+.chat-font-menu-actions .chat-font-reset { font-size: 12px; }
+.chat-font-menu-actions button:hover:not(:disabled) { border-color: #98535c; background: #4a3339; }
+.chat-font-menu-actions button:disabled { opacity: .4; cursor: default; }
+@media (max-width: 700px) { .chat-font-control { right: 16px; bottom: 86px; } }
