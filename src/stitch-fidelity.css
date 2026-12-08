@@ -129,7 +129,7 @@
 .chat-shell .people-list { flex: none; overflow: visible; padding: 0; }
 .chat-shell .person { min-height: 49px; margin: 0 0 4px; padding: 7px 8px; border: 0; border-radius: 4px; background: #2c292c; }
 .chat-shell .person:hover { background: #373437; }
-.chat-shell .person .avatar { width: 32px; height: 32px; border: 0; border-radius: 8px; color: #e7e1e5; background: #373437; }
+.chat-shell .person .avatar { width: 32px; height: 32px; border: 0; border-radius: 8px; color: #591a23; background: #ffb2b7; }
 .chat-shell .person-main { display: flex; flex: 1; align-items: center; gap: 9px; min-width: 0; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
 .chat-shell .person-main>span:last-child { font-size: 13px; }
 .chat-shell .person-copy strong { display: flex; align-items: center; gap: 4px; color: #e7e1e5; font-size: 13px; }
@@ -225,7 +225,7 @@
 
 @media (max-width: 375px) {
   .top-mobile-room { font-size: 17px; }
-  .chat-shell .top-user .avatar { display: none; }
+  .chat-shell .top-user .avatar { display: grid; }
   .chat-shell .room-head h2 { font-size: 19px; }
   .poll-deadline { display: none; }
 }
